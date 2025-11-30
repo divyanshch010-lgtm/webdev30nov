@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Chamber Hours{% endblock %}
+{% block extra_css %}
+<style>
+.chamber-management-header {
+    background: linear-gradient(90deg,#1b2232 40%,#181822 100%);
+    border-radius:16px; margin-bottom:26px; padding:28px 26px 15px 30px;
+    box-shadow: 0 2px 20px #24266133;
+}
+.chamber-hours-form {
+    display: flex; flex-wrap: wrap; gap:18px; align-items: center; margin-bottom: 24px;
+}
+.chamber-hours-form input, .chamber-hours-form select {
+    background: #0f1221; border:1.4px solid #222844; color:#fff;
+    border-radius:6px; padding: 9px 15px; font-size: 1rem; min-width:150px;
+}
+.chamber-hours-form button {
+    background: linear-gradient(135deg,#1cffaa 0%,#31e3dc 100%);
+    color:#173d2c; font-weight:700; font-size:1.07rem; border-radius:7px;
+    border:none; padding:10px 25px; cursor:pointer; box-shadow:0 2px 8px #16e9a440;
+    transition: all 0.18s;
+}
+.chamber-hours-form button:hover {
+    background: linear-gradient(135deg,#1cffda 0%,#4bffef 100%);
+    color:#0c2320; box-shadow:0 4px 18px #60effbbf;
+}
+.chamber-flex-table {
+    width:100%; border-collapse: collapse; background: #181c2b; border-radius: 13px; box-shadow: 0 2px 12px #173d4b1c; overflow: hidden;
+}
+.chamber-flex-table th, .chamber-flex-table td {
+    padding: 14px 15px; font-size:1rem;
+    color: #fff; border: 1px solid #26293a; text-align:center;
+}
+.chamber-flex-table th {
+    background: linear-gradient(92deg,#232652 30%,#353564 100%);
+    font-weight: 900; font-size: 1.1rem;
+}
+.chamber-flex-table tr:nth-child(even) { background:#191c24;}
+.chamber-flex-table td .delete-btn {
+    color:#ff4c70; font-weight:700; padding:3px 9px; border-radius:5px; background: #24253a; text-decoration:none; transition: background 0.13s;
+}
+.chamber-flex-table td .delete-btn:hover {
+    background:#61182f; color:#fff;
+}
+</style>
+{% endblock %}
+{% block content %}
+<a href="{{ url_for('professor_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+<div class="chamber-management-header">
+    <h1 style="font-weight:900; color:#8bfded;font-size:2rem; margin-bottom:7px;">🕑 Chamber Hours</h1>
+    <p style="color:#aab;">Set or update your available slots for students to book meetings.</p>
+</div>
+<form method="POST" action="{{ url_for('chamber_hours') }}" class="chamber-hours-form">
+    <select name="day" required>
+        <option value="">Day</option>
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+        <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+    </select>
+    <input type="time" name="start_time" required>
+    <input type="time" name="end_time" required>
+    <input type="text" name="room_number" placeholder="Room (optional)">
+    <button type="submit">Add Slot</button>
+</form>
+<table class="chamber-flex-table">
+    <tr>
+        <th>Day</th><th>Start</th><th>End</th><th>Room</th><th>Action</th>
+    </tr>
+    {% for hour in hours %}
+    <tr>
+        <td>{{ hour['day_of_week'] }}</td>
+        <td>{{ hour['start_time'] }}</td>
+        <td>{{ hour['end_time'] }}</td>
+        <td>{{ hour['room_number'] or '—' }}</td>
+        <td>
+            <a href="{{ url_for('delete_chamber_hour', hour_id=hour['id']) }}" class="delete-btn" onclick="return confirm('Delete this entry?');">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

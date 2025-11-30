@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback - Courses{% endblock %}
+
+{% block extra_css %}
+<style>
+.course-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:16px; }
+.course-card { background:#111;border:1px solid #222;padding:16px;border-radius:10px;text-align:left;color:#fff; }
+.course-card a { color:inherit; text-decoration:none; display:block; }
+.course-card h4 { margin:0 0 8px 0; }
+.course-card p { margin:0;color:#ccc;font-size:13px }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="max-width:1100px;margin:40px auto;">
+    <h2 style="color:#fff;margin-bottom:12px;">Select a course to provide feedback</h2>
+
+    <div class="course-grid">
+        {% for c in courses %}
+        <div class="course-card">
+            {% if c is mapping %}
+            <a href="{{ url_for('feedback_course', course=c['Name of the Courses']) }}">
+                <h4>{{ c['Name of the Courses'] }}</h4>
+                <p><strong>Code:</strong> {{ c['Code'] }} &nbsp; <strong>Credits:</strong> {{ c['Credit'] }} &nbsp; <strong>Type:</strong> {{ c['Core/Elective'] }}</p>
+                <p><strong>Instructor:</strong> {{ c['Name of Course Instructor'] }}{% if c['Faculty Email ID'] %} — <a href="mailto:{{ c['Faculty Email ID'] }}">{{ c['Faculty Email ID'] }}</a>{% endif %}</p>
+                <p><strong>Academic Associate:</strong> {{ c['Name of Academic Associate'] }}{% if c['Email ID of Academic Associate'] %} — <a href="mailto:{{ c['Email ID of Academic Associate'] }}">{{ c['Email ID of Academic Associate'] }}</a>{% endif %}</p>
+            </a>
+            {% else %}
+            <a href="{{ url_for('feedback_course', course=c) }}">
+                <h4>{{ c }}</h4>
+            </a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top:20px;">
+        <a href="{{ url_for('dashboard') }}" style="color:#ccc;">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

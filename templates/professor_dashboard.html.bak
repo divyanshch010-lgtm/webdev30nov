@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Professor Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+.prof-dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 32px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+.prof-card {
+    background: linear-gradient(135deg, #16181c 0%, #282b33 100%);
+    border-radius: 18px;
+    box-shadow: 0 6px 30px rgba(40,50,80,0.19), 0 1.5px 8px rgba(70,90,135,0.06);
+    border: 1.5px solid #262a32;
+    padding: 34px 32px;
+    transition: all 0.28s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: #fff;
+    min-height: 215px;
+    position: relative;
+    overflow: hidden;
+}
+.prof-card:hover {
+    background: linear-gradient(135deg, #242632 0%, #35374a 100%);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 30px rgba(10,36,100,0.13), 0 2px 16px rgba(140,180,235,0.06);
+    border-color: #393d4b;
+}
+.prof-card .icon {
+    font-size: 2.6rem;
+    margin-bottom: 18px;
+    opacity: 0.92;
+    text-shadow: 0 2px 8px #24266344;
+}
+.prof-card h2 {
+    font-weight: 700;
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+    color: #eee;
+}
+.prof-card p {
+    font-size: 1.05rem;
+    color: #aab2ce;
+    margin-bottom: 26px;
+    min-height: 44px;
+}
+.card-kpi {
+    font-size: 2.15rem;
+    font-weight: 800;
+    color: #58e273;
+    margin-bottom: 2px;
+    margin-top: auto;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 15px #21ea6840;
+}
+@media (max-width: 700px) {
+    .prof-dashboard-cards { grid-template-columns: 1fr; }
+    .prof-card { padding: 22px 14px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-header" style="background:linear-gradient(90deg,#24253a 30%,#181822 100%); box-shadow:0 2px 18px #24266122;">
+    <h1 style="font-size:2.2rem; font-weight:900; color:#fff; letter-spacing:0.5px;">
+        👨‍🏫 Welcome Prof. {{ user.full_name.split(' ')[0] }}
+    </h1>
+    <p style="color:#aab;">Your admin panel: manage student appointments, chamber hours, and more.</p>
+</div>
+<div class="prof-dashboard-cards">
+    <a href="{{ url_for('chamber_hours') }}" class="prof-card" style="text-decoration:none;">
+        <span class="icon">🕑</span>
+        <h2>Your Chamber Hours</h2>
+        <p>Edit and publish your available times for student meetings.<br></p>
+        <div class="card-kpi">{{ chamber_hours_count }}</div>
+        <span style="font-size:0.97rem; color:#8cffdb;">slots listed</span>
+    </a>
+    <a href="{{ url_for('professor_appointments') }}" class="prof-card" style="text-decoration:none;">
+        <span class="icon">📅</span>
+        <h2>Appointment Requests</h2>
+        <p>Review, accept or decline new and upcoming student consultations.</p>
+        <div class="card-kpi">{{ pending_appointments }}</div>
+        <span style="font-size:0.97rem; color:#ffe799;">pending</span>
+    </a>
+    <div class="prof-card" style="text-decoration:none;filter: grayscale(.4) brightness(.9);">
+        <span class="icon">🛡️</span>
+        <h2>Security & Profile</h2>
+        <p>Change your password, update your profile, or set up 2FA (coming soon).</p>
+        <div class="card-kpi" style="color:#8bfff3;text-shadow:0 2px 15px #71f3eea0;">★</div>
+        <span style="font-size:0.97rem; color:#bbcaee;">More features soon</span>
+    </div>
+</div>
+<div class="footer" style="margin-top:38px;text-align:center; color:#567;">© 2025 Faculty Portal</div>
+{% endblock %}
